@@ -11,6 +11,14 @@ allprojects {
 
 apply plugin: "com.android.library"
 
+// Keep Kotlin's JVM target in sync with Java (17). Without this, Kotlin defaults
+// to the running JDK (e.g. 21) when the host app applies kotlin-android.
+plugins.withId("org.jetbrains.kotlin.android") {
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 android {
     namespace 'com.example.nyx_printer'
     compileSdk = 34
